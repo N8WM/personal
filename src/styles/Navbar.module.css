@@ -1,0 +1,144 @@
+#navbar {
+  position: relative;
+  margin: var(--margin);
+  align-self: center;
+  width: calc(100% - 2 * var(--margin));
+  min-width: 20rem;
+  max-width: 80rem;
+  border: 1px solid var(--bg-highlight);
+  border-radius: 10000px;
+  box-sizing: border-box;
+  box-shadow: var(--box-shadow);
+  background-color: var(--bg-dark);
+  color: var(--fg);
+  font-size: 1rem;
+  font-weight: 500;
+  overflow: hidden;
+  flex-shrink: 0;
+  isolation: isolate;
+}
+
+#navbar-contents {
+  display: flex;
+  position: relative;
+  flex-direction: row;
+  align-items: center;
+  width: auto;
+  overflow: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  isolation: isolate;
+}
+
+#profile-pic {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  aspect-ratio: 1;
+  padding: 0.5rem;
+  border-radius: 50%;
+  margin: 1rem;
+  background-color: var(--dark-3);
+  color: var(--fg);
+}
+
+#profile-pic::after {
+  content: "NM";
+}
+
+.nav-item {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1.25rem 1.5rem;
+  color: var(--dark-5);
+  text-decoration: none;
+  transition: color 150ms ease-in-out;
+}
+
+.nav-item.active {
+  color: var(--fg);
+  cursor: default;
+}
+
+.nav-item:not(.active):hover {
+  color: var(--fg-dark);
+  cursor: pointer;
+  anchor-name: --highlighted;
+}
+
+@supports (position-anchor: --highlighted) {
+  #navbar-contents::after {
+    position-anchor: --highlighted;
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    content: "";
+    overflow: hidden;
+    top: calc(anchor(bottom) - 1rem - 1px);
+    bottom: calc(anchor(bottom) + 1rem);
+    left: calc(anchor(left) + 1.5rem);
+    right: calc(anchor(right) + 1.5rem);
+    min-height: 1px;
+    background-color: var(--bg);
+    border-radius: 10000px;
+    box-shadow: var(--box-shadow-small);
+    transition:
+      top 500ms var(--trans-fn),
+      bottom 500ms var(--trans-fn),
+      left 500ms var(--trans-fn),
+      right 500ms var(--trans-fn),
+      background-color 10ms ease-in-out 0s,
+      box-shadow 500ms var(--trans-fn);
+  }
+
+  #navbar-contents:has(.nav-item:not(.active):hover)::after {
+    top: anchor(top);
+    bottom: anchor(bottom);
+    left: anchor(left);
+    right: anchor(right);
+  }
+
+  #navbar-contents:not(:has(.nav-item:not(.active):hover)) {
+    & .nav-item.active {
+      anchor-name: --highlighted;
+    }
+
+    &::after {
+      box-shadow: var(--box-shadow-none);
+      background-color: var(--fg);
+      transition:
+        top 500ms var(--trans-fn),
+        bottom 500ms var(--trans-fn),
+        left 500ms var(--trans-fn),
+        right 500ms var(--trans-fn),
+        background-color 200ms ease-in-out 10ms,
+        box-shadow 500ms var(--trans-fn);
+    }
+  }
+}
+
+.fade-left,
+.fade-right {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3rem;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 300ms ease-in-out;
+}
+
+.fade-left {
+  left: 0;
+  background: linear-gradient(to right, var(--bg-dark1), transparent);
+}
+
+.fade-right {
+  right: 0;
+  background: linear-gradient(to left, var(--bg-dark1), transparent);
+}
+
+.shown {
+  opacity: 1;
+}

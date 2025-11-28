@@ -1,0 +1,15 @@
+.ps1 {
+  color: var(--blue-5);
+}
+
+.username {
+  color: var(--red);
+}
+
+.hostname {
+  color: var(--green);
+}
+
+.directory {
+  color: var(--blue);
+}
